@@ -16,7 +16,7 @@
 #if defined(_WIN32)
 #define WTIVO_EXPORT extern "C" __declspec(dllexport)
 #else
-#define WTIVO_EXPORT extern "C"
+#define WTIVO_EXPORT extern "C" __attribute__((visibility("default")))
 #endif
 
 #ifdef _OPENMP

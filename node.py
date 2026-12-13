@@ -3,6 +3,7 @@ from __future__ import annotations
 import io
 import logging
 import math
+import os
 import struct
 import time
 from dataclasses import dataclass
@@ -729,7 +730,12 @@ class WTiVoFastMergeByDistance:
         if native_available():
             LOGGER.info("[WTiVo Fast Merge] Native C++ enabled | OpenMP threads=%d", native_thread_count())
         else:
-            LOGGER.warning("[WTiVo Fast Merge] Native C++ DLL not found; using Python fallback (slow / mostly single-core). Run build_windows.bat to enable the multithreaded native path.")
+            build_cmd = "build_windows.bat" if os.name == "nt" else "bash build_linux.sh"
+            LOGGER.warning(
+                "[WTiVo Fast Merge] Native C++ library not found; using Python fallback "
+                "(slow / mostly single-core). Run %s to enable the multithreaded native path.",
+                build_cmd,
+            )
 
         original_bytes = model.get_bytes()
         glb = _parse_glb(original_bytes)
