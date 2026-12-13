@@ -1,0 +1,8 @@
+# Linux/macOS native build outputs (keep tracked Windows files untouched)
+_build_linux/
+native/*.so
+native/*.dylib
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]

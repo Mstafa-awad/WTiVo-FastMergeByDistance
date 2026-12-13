@@ -35,13 +35,25 @@ The node does not claim that TEXTURE_SAFE makes a GLB pass Blender's strict Edit
 
 ## Build
 
+### Windows
+
 Run `build_windows.bat` from a Developer Command Prompt or a normal shell with CMake and Visual Studio available. The result is copied to `native/wtivo_fast_weld_mt.dll`.
 
-When the DLL is loaded, the log reports something like:
+### Linux
+
+Install a C++17 compiler with OpenMP and CMake (e.g. `sudo apt-get install -y build-essential cmake ninja-build` on Ubuntu/Debian), then run:
+
+```bash
+bash build_linux.sh
+```
+
+The result is copied to `native/libwtivo_fast_weld_mt.so`.
+
+When the native library is loaded, the log reports something like:
 
 `[WTiVo Fast Merge] Native C++ enabled | OpenMP threads=16`
 
-Without the DLL, the Python fallback is used and will be slower.
+Without the native library, the Python fallback is used and will be slower.
 
 ## License
 

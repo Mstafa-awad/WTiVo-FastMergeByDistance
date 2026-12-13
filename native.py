@@ -1,16 +1,31 @@
 from __future__ import annotations
 
 import ctypes
+import os
+import sys
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
 
-_DLL_NAMES = (
-    "wtivo_fast_weld_mt.dll",
-    "wtivo_fast_weld_v7.dll",
-    "WTiVoFastWeld_v7.dll",
-)
+if os.name == "nt":
+    _DLL_NAMES = (
+        "wtivo_fast_weld_mt.dll",
+        "wtivo_fast_weld_v7.dll",
+        "WTiVoFastWeld_v7.dll",
+    )
+elif sys.platform == "darwin":
+    _DLL_NAMES = (
+        "libwtivo_fast_weld_mt.dylib",
+        "wtivo_fast_weld_mt.dylib",
+    )
+else:
+    _DLL_NAMES = (
+        "libwtivo_fast_weld_mt.so",
+        "wtivo_fast_weld_mt.so",
+        "libwtivo_fast_weld_v7.so",
+        "wtivo_fast_weld_v7.so",
+    )
 _DLL = None
 _THREAD_COUNT = None
 
